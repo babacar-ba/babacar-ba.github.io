@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Babacar Ba – Conformité, contrôle interne et risques</title>
+<meta name="description" content="Babacar Ba, étudiant en Master 2 Monnaie, Banque, Finance – Gestion des Risques Financiers. Projets en conformité LCB-FT, KYC, contrôle et analyse de données (SQL, Power BI).">
+<style>
+:root{
+  --bg:#0a0f1c; --bg2:#0e1526; --card:#111a2e; --card2:#0c1323; --line:#1e2a44;
+  --text:#e8edf7; --muted:#97a3bb; --dim:#6b7791;
+  --blue:#4f8cff; --teal:#22c7b8; --violet:#9b7bff; --amber:#f5b94a; --red:#ff6b7a;
+  --mono:ui-monospace,"SFMono-Regular","Cascadia Code","Consolas","Liberation Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.6;font-size:16px;
+  background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.035) 1px,transparent 0);background-size:26px 26px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono)}
+/* NAV */
+header{position:sticky;top:0;z-index:50;background:rgba(10,15,28,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;flex:none}
+.logo{width:42px;height:42px;border-radius:12px;border:1.5px solid var(--teal);display:grid;place-items:center;font-weight:800;color:var(--teal);font-family:var(--mono);box-shadow:0 0 18px rgba(34,199,184,.25)}
+.brand b{display:block;font-size:17px;line-height:1.1}
+.brand small{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{padding:8px 13px;border-radius:9px;color:var(--muted);font-size:14.5px;font-weight:500}
+.links a:hover{color:var(--text);background:var(--card)}
+.cta{display:flex;gap:10px;align-items:center;flex:none}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:99px;border:1px solid rgba(34,199,184,.35);background:rgba(34,199,184,.08);color:var(--teal);font-size:13px;font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 8px var(--teal);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.4}}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:11px 20px;border-radius:11px;font-weight:700;font-size:15px;border:1px solid var(--line);background:var(--card);transition:.2s}
+.btn:hover{border-color:var(--blue);transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,var(--blue),#2f6bf0);border-color:transparent;color:#fff;box-shadow:0 6px 24px rgba(79,140,255,.3)}
+.btn svg{width:18px;height:18px}
+/* HERO */
+.hero{padding:84px 0 56px;display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
+.tag{display:inline-flex;gap:10px;align-items:center;padding:7px 15px;border-radius:99px;border:1px solid var(--line);background:var(--card2);font-size:14px;color:var(--muted)}
+.tag .mono{color:var(--blue)}
+h1{font-size:clamp(38px,5.6vw,64px);line-height:1.05;letter-spacing:-.025em;margin:24px 0 22px;font-weight:800}
+.grad{background:linear-gradient(90deg,var(--blue),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:19px;color:#cdd6e6;max-width:640px}
+.lead strong{color:#fff}.c1{color:var(--blue);font-weight:600}.c2{color:var(--teal);font-weight:600}.c3{color:var(--violet);font-weight:600}
+.sub{color:var(--muted);margin-top:18px;max-width:640px}
+.chip{font-family:var(--mono);font-size:12.5px;padding:2px 8px;border-radius:6px;background:var(--card);border:1px solid var(--line);color:#cdd6e6;white-space:nowrap}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.photo{position:relative;border-radius:24px;padding:12px;background:linear-gradient(160deg,rgba(79,140,255,.25),rgba(34,199,184,.12));border:1px solid var(--line)}
+.photo .frame{border-radius:16px;overflow:hidden;aspect-ratio:4/5;background:linear-gradient(160deg,#16213a,#0c1323);display:grid;place-items:center;position:relative}
+.photo img{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
+.initials{font-size:96px;font-weight:800;font-family:var(--mono);color:var(--teal);opacity:.85}
+.float{position:absolute;z-index:3;background:rgba(12,19,35,.94);border:1px solid var(--line);border-radius:14px;padding:11px 15px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.float small{display:block;font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.float b{font-family:var(--mono);color:var(--teal)}
+.f1{top:-18px;right:-14px}.f2{bottom:22px;left:-26px}
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:12px 0 72px;border-bottom:1px solid var(--line)}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;text-align:center}
+.stat .n{font-family:var(--mono);font-size:34px;font-weight:700;line-height:1.15}
+.stat b{display:block;margin-top:6px}
+.stat small{display:block;color:var(--muted);font-family:var(--mono);font-size:12px;margin-top:4px}
+/* SECTIONS */
+section{padding:88px 0;border-bottom:1px solid var(--line)}
+.head{text-align:center;max-width:760px;margin:0 auto 48px}
+.eyebrow{display:inline-block;font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);border:1px solid rgba(34,199,184,.35);border-radius:99px;padding:5px 14px;margin-bottom:16px}
+h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.02em;line-height:1.15;font-weight:800}
+.head p{color:var(--muted);font-size:17.5px;margin-top:14px}
+/* PROJECTS */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;display:flex;flex-direction:column;transition:.25s}
+.proj:hover{border-color:#2d3d62;transform:translateY(-3px)}
+.ptop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.badge{font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:99px;border:1px solid}
+.b-blue{color:var(--blue);border-color:rgba(79,140,255,.4);background:rgba(79,140,255,.08)}
+.b-teal{color:var(--teal);border-color:rgba(34,199,184,.4);background:rgba(34,199,184,.08)}
+.b-violet{color:var(--violet);border-color:rgba(155,123,255,.4);background:rgba(155,123,255,.08)}
+.b-amber{color:var(--amber);border-color:rgba(245,185,74,.4);background:rgba(245,185,74,.08)}
+.kpi{font-family:var(--mono);font-size:12.5px;padding:4px 10px;border-radius:7px;border:1px solid var(--line);background:var(--card2);color:var(--teal)}
+.proj h3{font-size:23px;line-height:1.25;margin-bottom:12px}
+.proj p{color:#c5cee0;font-size:15.5px}
+.proj p strong{color:#fff}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+.m{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:13px 10px;text-align:center}
+.m small{display:block;color:var(--muted);font-size:12.5px}
+.m b{font-family:var(--mono);font-size:15.5px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px}
+.pfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line);flex-wrap:wrap}
+.more{font-weight:700;font-size:15px;color:var(--blue)}
+.more:hover{text-decoration:underline}
+.src{font-family:var(--mono);font-size:13px;padding:7px 13px;border:1px solid var(--line);border-radius:9px;display:inline-flex;gap:8px;align-items:center;color:#cdd6e6}
+.src:hover{border-color:var(--teal)}
+.src svg{width:15px;height:15px}
+.note{font-size:12.5px;color:var(--dim);font-family:var(--mono)}
+.others{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+.mini{background:var(--card2);border:1px dashed #2a3858;border-radius:18px;padding:24px}
+.mini h4{font-size:18px;margin:10px 0 8px}
+.mini p{color:var(--muted);font-size:15px}
+/* SKILLS */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.skill{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
+.ico{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;margin-bottom:18px;border:1px solid var(--line);background:var(--card2)}
+.ico svg{width:24px;height:24px}
+.skill h3{font-size:19px;margin-bottom:14px}
+.skill ul{list-style:none}
+.skill li{position:relative;padding-left:16px;margin-bottom:9px;color:#c5cee0;font-size:14.8px}
+.skill li:before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.5}
+.notions{color:var(--dim);font-size:12.5px;font-family:var(--mono)}
+.certs{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:32px}
+.cert{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 16px;font-size:14.5px}
+.cert b{font-family:var(--mono);color:var(--amber)}
+/* TIMELINE */
+.tl{position:relative;max-width:960px;margin:0 auto}
+.tl:before{content:"";position:absolute;left:50%;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--blue),var(--teal),var(--violet));transform:translateX(-1px);opacity:.6}
+.item{display:grid;grid-template-columns:1fr 60px 1fr;margin-bottom:44px}
+.item .l{text-align:right}
+.item .c{display:flex;justify-content:center}
+.ring{width:20px;height:20px;border-radius:50%;border:3px solid var(--blue);background:var(--bg);margin-top:4px}
+.item:nth-child(2) .ring{border-color:var(--teal)}.item:nth-child(3) .ring{border-color:var(--violet)}.item:nth-child(4) .ring{border-color:var(--amber)}
+.date{display:inline-block;font-family:var(--mono);font-size:12.5px;color:var(--blue);border:1px solid var(--line);background:var(--card2);padding:3px 10px;border-radius:7px;margin-bottom:8px}
+.item h3{font-size:21px;line-height:1.25}
+.item .org{color:var(--muted);font-size:15px}
+.item .r{color:#c5cee0;font-size:15.2px}
+.item .r li{margin:0 0 6px 18px}
+/* ABOUT */
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
+.about h2{text-align:left}
+.about p{color:#c5cee0;margin-top:18px;font-size:16.5px}
+.about p strong{color:#fff}
+.pillars{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px}
+.pillars h3{display:flex;align-items:center;gap:10px;font-size:20px;margin-bottom:18px}
+.pil{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.pil b{display:block;font-family:var(--mono);font-size:13px;letter-spacing:.04em;color:var(--blue);margin-bottom:4px}
+.pil:nth-child(3) b{color:var(--teal)}.pil:nth-child(4) b{color:var(--violet)}
+.pil span{font-size:14.5px;color:#c5cee0}
+.facts{display:flex;flex-wrap:wrap;gap:22px;margin-top:26px;color:var(--muted);font-size:15px}
+/* CONTACT */
+.contact{background:linear-gradient(160deg,#111c33,#0c1323);border:1px solid var(--line);border-radius:28px;padding:56px 32px;text-align:center}
+.contact p.lead{margin:16px auto 0;text-align:center}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:860px;margin:36px auto 30px}
+.cc{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:22px 16px}
+.cc .ico{margin:0 auto 12px}
+.cc small{display:block;color:var(--muted);font-size:13.5px}
+.cc b{display:block;font-family:var(--mono);font-size:14px;margin:4px 0 12px;word-break:break-all}
+.cc a,.cc button{display:block;width:100%;padding:9px;border-radius:9px;border:1px solid var(--line);background:#16213a;color:var(--blue);font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
+.cc a:hover,.cc button:hover{border-color:var(--blue)}
+footer{padding:34px 0;text-align:center;color:var(--dim);font-size:13.5px}
+/* RESPONSIVE */
+@media(max-width:1020px){.links{display:none}.grid4{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:820px){.hero,.about,.grid2,.others{grid-template-columns:1fr}.hero{padding-top:48px}.photo{max-width:360px;margin:0 auto}
+ .cta .pill{display:none}.cards3{grid-template-columns:1fr}
+ .tl:before{left:10px}.item{grid-template-columns:30px 1fr}.item .l{text-align:left;grid-column:2}.item .c{grid-row:1;grid-column:1;justify-content:flex-start}.item .r{grid-column:2;margin-top:8px}}
+@media(max-width:560px){.grid4,.stats{grid-template-columns:1fr}.metrics{grid-template-columns:1fr}.brand small{display:none}.f2{left:8px}.f1{right:8px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <span class="logo">BB</span>
+      <span><b>Babacar Ba</b><small>M2 Finance · Gestion des risques</small></span>
+    </a>
+    <nav class="links">
+      <a href="#projets">Projets</a>
+      <a href="#competences">Compétences</a>
+      <a href="#parcours">Parcours</a>
+      <a href="#apropos">À propos</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="cta">
+      <span class="pill"><span class="dot"></span>Stage dès janvier 2027</span>
+      <a class="btn primary" href="CV_Babacar_Ba.pdf" target="_blank">Mon CV</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <span class="tag"><span class="dot"></span>Master 2 – Université de Rouen Normandie <span class="mono">| Stage 4 à 6 mois · janvier 2027</span></span>
+      <h1>Repérer le risque,<br>expliquer les chiffres,<br><span class="grad">sécuriser les décisions</span>.</h1>
+      <p class="lead">Je suis <strong>Babacar Ba</strong>, étudiant en Master 2 Monnaie, Banque, Finance – Gestion des Risques Financiers, qui s'intéresse à la <span class="c1">conformité</span>, au <span class="c2">contrôle interne et à l'analyse des risques</span> (opérationnels, crédit) et à l'<span class="c3">analyse de données</span>.</p>
+      <p class="sub">De l'analyse d'alertes sur 38 408 opérations au dispositif KYC complet d'une fintech, en passant par un mémoire sur l'efficacité des dispositifs anti-blanchiment dans 146 pays : j'aime partir des données pour comprendre un risque, puis le rendre clair pour ceux qui décident (<span class="chip">SQL</span> <span class="chip">Power BI</span> <span class="chip">Excel</span>).</p>
+      <div class="actions">
+        <a class="btn primary" href="#projets">Voir mes projets</a>
+        <a class="btn" href="https://github.com/babacar-ba" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5Z"/></svg>GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/babacar-ba-7a6b8a292" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2ZM7.1 20.5H3.5V9h3.6v11.5ZM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0Z"/></svg>LinkedIn</a>
+      </div>
+    </div>
+    <div class="photo">
+      <div class="float f1"><small>Formation</small><span>Master 2 MBF – Rouen</span></div>
+      <div class="frame">
+        <img src="data:image/jpeg;base64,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" alt="Photo de Babacar Ba">
+        <span class="initials">BB</span>
+      </div>
+      <div class="float f2"><small>Faux positifs</small><b>118 → 15 alertes</b></div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat"><div class="n" style="color:var(--blue)">38 408</div><b>Opérations analysées</b><small>8 scénarios LCB-FT · SQL Server</small></div>
+    <div class="stat"><div class="n" style="color:var(--teal)">142</div><b>Alertes priorisées</b><small>91 clients · scoring par gravité</small></div>
+    <div class="stat"><div class="n" style="color:var(--violet)">146 pays</div><b>Mémoire de recherche</b><small>Efficacité AML/KYC · données GAFI</small></div>
+    <div class="stat"><div class="n" style="color:var(--amber)">90,9 %</div><b>Certification AMF</b><small>+ Bloomberg BMC et BFF</small></div>
+  </div>
+</div>
+
+<!-- PROJETS -->
+<section id="projets">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Projets</span>
+      <h2>Mes 4 projets phares</h2>
+      <p>Chacun répond à une question concrète de conformité ou de risque : détecter, encadrer, mesurer, prioriser.</p>
+    </div>
+    <div class="grid2">
+
+      <article class="proj">
+        <div class="ptop"><span class="badge b-blue">Analyse de données & LCB-FT</span><span class="kpi">38 408 opérations</span></div>
+        <h3>Orvia Pay : surveillance des transactions et priorisation des alertes</h3>
+        <p>Dans la peau d'un analyste LCB-FT d'un établissement de paiement fictif : <strong>8 scénarios de détection</strong> en SQL sur un an d'opérations, <strong>scoring des alertes</strong> par client, contrôle croisé sous Excel et restitution dans un <strong>tableau de bord Power BI</strong>.</p>
+        <div class="metrics">
+          <div class="m"><small>Alertes</small><b style="color:var(--blue)">142</b></div>
+          <div class="m"><small>Faux positifs</small><b style="color:var(--teal)">118 → 15</b></div>
+          <div class="m"><small>Base</small><b>9 tables</b></div>
+        </div>
+        <div class="tags"><span class="chip">SQL Server</span><span class="chip">LAG / ROW_NUMBER</span><span class="chip">Power BI</span><span class="chip">Power Query</span><span class="chip">Excel</span></div>
+        <div class="pfoot">
+          <span class="note">Projet personnel · données 100 % fictives</span>
+          <a class="src" href="https://github.com/babacar-ba/Orvia-Pay-Analyse-LCBFT" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5Z"/></svg>Code source</a>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="ptop"><span class="badge b-teal">Conformité & KYC</span><span class="kpi">De l'entrée en relation à Tracfin</span></div>
+        <h3>Nova Pay : un dispositif LCB-FT complet pour une fintech</h3>
+        <p>Construction du dispositif d'une fintech fictive selon l'<strong>approche par les risques</strong> : processus KYC en cinq étapes, <strong>grille de scoring</strong> sur six critères (pays, PPE, source des fonds…) et <strong>procédure d'alerte en huit étapes</strong> jusqu'à la déclaration de soupçon.</p>
+        <div class="metrics">
+          <div class="m"><small>Vigilance</small><b style="color:var(--teal)">3 niveaux</b></div>
+          <div class="m"><small>Scoring</small><b>6 critères</b></div>
+          <div class="m"><small>Cas traité</small><b style="color:var(--amber)">38 000 € / 48 h</b></div>
+        </div>
+        <div class="tags"><span class="chip">KYC / KYB</span><span class="chip">PPE</span><span class="chip">Bénéficiaire effectif</span><span class="chip">Code monétaire et financier</span><span class="chip">Tracfin</span></div>
+        <div class="pfoot">
+          <span class="note">Projet personnel · fintech fictive</span>
+          <a class="more" href="https://claude.ai/artifact/PwP38zRMHcdxKxF3cNR9Vn" target="_blank">Étude de cas détaillée ›</a>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="ptop"><span class="badge b-violet">Recherche & économétrie</span><span class="kpi">146 pays · GAFI</span></div>
+        <h3>Mémoire : de bonnes règles anti-blanchiment suffisent-elles ?</h3>
+        <p>Pour 146 pays évalués par le GAFI, comparaison de la <strong>conformité technique</strong> (les 40 recommandations) et de l'<strong>effectivité</strong> réelle (les 11 résultats immédiats), par une régression linéaire multiple sous R. Conclusion : <strong>nécessaire, mais pas suffisant</strong>.</p>
+        <div class="metrics">
+          <div class="m"><small>Effet conformité</small><b style="color:var(--violet)">+0,36</b></div>
+          <div class="m"><small>R²</small><b>57 %</b></div>
+          <div class="m"><small>Effectivité très faible</small><b style="color:var(--red)">27 % des pays</b></div>
+        </div>
+        <div class="tags"><span class="chip">R</span><span class="chip">MCO</span><span class="chip">Tests de validité</span><span class="chip">Écarts-types robustes</span></div>
+        <div class="pfoot">
+          <span class="note">Master 2 · en cours de finalisation</span>
+          <a class="more" href="https://claude.ai/artifact/PwP38zRMHcdxKxF3cNR9Vn" target="_blank">Étude de cas détaillée ›</a>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="ptop"><span class="badge b-amber">Risques opérationnels</span><span class="kpi">Matrice 5 × 5</span></div>
+        <h3>DilarCom : cartographie des risques opérationnels</h3>
+        <p>Pour un opérateur télécom fictif : identification de <strong>8 risques</strong> (cyber, RH, fournisseurs, réglementaire…), évaluation probabilité × impact, <strong>plan d'actions</strong> avec un responsable par risque, puis mesure du <strong>risque résiduel</strong>.</p>
+        <div class="metrics">
+          <div class="m"><small>Risques</small><b style="color:var(--amber)">8</b></div>
+          <div class="m"><small>Risques extrêmes</small><b style="color:var(--teal)">2 → 1</b></div>
+          <div class="m"><small>Approche</small><b>Brut → résiduel</b></div>
+        </div>
+        <div class="tags"><span class="chip">Cartographie</span><span class="chip">Plan d'actions</span><span class="chip">Contrôle interne</span></div>
+        <div class="pfoot">
+          <span class="note">Projet académique de groupe · Master 2</span>
+          <a class="more" href="https://claude.ai/artifact/PwP38zRMHcdxKxF3cNR9Vn" target="_blank">Étude de cas détaillée ›</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="others">
+      <div class="mini"><span class="badge b-blue">Finance d'entreprise</span><h4>CellCom : business plan sur 10 ans d'un opérateur télécom</h4><p>Hypothèses de marché, compte de résultat prévisionnel, financement 60 % fonds propres / 40 % dette. WACC 14,58 %, TRI 57,9 %, récupération en 5 ans et demi environ. <span class="notions">Projet de groupe · Excel</span></p></div>
+      <div class="mini"><span class="badge b-violet">Risque de marché</span><h4>Fondements mathématiques de la VaR et de l'Expected Shortfall</h4><p>Définition, calcul paramétrique et matriciel, limites de la VaR, et pourquoi l'Expected Shortfall est une mesure de risque cohérente. <span class="notions">Projet de groupe · Master 2</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPETENCES -->
+<section id="competences">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Compétences</span>
+      <h2>Ma boîte à outils</h2>
+      <p>Entre la réglementation, l'analyse du risque et les outils qui permettent de le mesurer.</p>
+    </div>
+    <div class="grid4">
+      <div class="skill" style="color:var(--teal)">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3 style="color:var(--text)">Conformité & LCB-FT</h3>
+        <ul><li>KYC / KYB, bénéficiaires effectifs</li><li>Approche par les risques, PPE</li><li>Analyse d'alertes, examens renforcés</li><li>Déclaration de soupçon (Tracfin)</li><li>Gel des avoirs, sanctions</li><li>Paquet AML, AMLA <span class="notions">(veille)</span></li></ul>
+      </div>
+      <div class="skill" style="color:var(--amber)">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/></svg></div>
+        <h3 style="color:var(--text)">Risques & contrôle</h3>
+        <ul><li>Cartographie des risques opérationnels</li><li>Matrice probabilité × impact</li><li>Plans d'actions, risque résiduel</li><li>Contrôle permanent <span class="notions">(notions)</span></li><li>Rédaction de procédures</li></ul>
+      </div>
+      <div class="skill" style="color:var(--violet)">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+        <h3 style="color:var(--text)">Finance & marchés</h3>
+        <ul><li>Analyse financière, SIG, BFR, ratios</li><li>Risque de crédit, structure de financement</li><li>Business plan, VAN, TRI, WACC</li><li>VaR et Expected Shortfall</li><li>Économétrie sous R (MCO)</li><li>Certification AMF</li></ul>
+      </div>
+      <div class="skill" style="color:var(--blue)">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
+        <h3 style="color:var(--text)">Data & outils</h3>
+        <ul><li>SQL Server (T-SQL), SSMS</li><li>Power BI, Power Query</li><li>Excel avancé (TCD, RECHERCHEX)</li><li>R, GitHub</li><li>IA générative (ChatGPT, Copilot)</li><li>Python, VBA <span class="notions">(notions)</span></li></ul>
+      </div>
+    </div>
+    <div class="certs">
+      <div class="cert"><b>AMF</b> Certification AMF – 90,9 %</div>
+      <div class="cert"><b>BMC · BFF</b> Bloomberg Market Concepts & Finance Fundamentals</div>
+      <div class="cert"><b>CAMS</b> Fundamentals of CAMS – AML Specialist (Alison, 2026)</div>
+      <div class="cert"><b>ONUDC</b> Introduction to Anti-Corruption (2025)</div>
+    </div>
+  </div>
+</section>
+
+<!-- PARCOURS -->
+<section id="parcours">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Parcours</span>
+      <h2>Formation & expériences</h2>
+      <p>Un parcours en économie et en finance, complété par le terrain et l'engagement associatif.</p>
+    </div>
+    <div class="tl">
+      <div class="item">
+        <div class="l"><span class="date">2025 – 2027</span><h3>Master 2 Monnaie, Banque, Finance</h3><div class="org">Gestion des Risques Financiers – Université de Rouen Normandie</div></div>
+        <div class="c"><span class="ring"></span></div>
+        <div class="r">Monnaie, banque, finance et gestion des risques financiers. Mémoire de recherche sur l'efficacité des dispositifs de conformité AML/KYC.</div>
+      </div>
+      <div class="item">
+        <div class="l"><span class="date">Avril 2024 – avril 2026</span><h3>Engagement associatif</h3><div class="org">ASER Rouen – commission sportive puis commission finance</div></div>
+        <div class="c"><span class="ring"></span></div>
+        <div class="r"><ul><li>Suivi des dépenses et des contributions de l'association.</li><li>Présentation du bilan financier de clôture du mandat.</li><li>Organisation d'événements sportifs, dont un tournoi de football.</li></ul></div>
+      </div>
+      <div class="item">
+        <div class="l"><span class="date">2024</span><h3>Licence d'Économie</h3><div class="org">Analyse et Politique Économique – Université de Rouen Normandie</div></div>
+        <div class="c"><span class="ring"></span></div>
+        <div class="r">Analyse et politique économique.</div>
+      </div>
+      <div class="item">
+        <div class="l"><span class="date">Juin – septembre 2022</span><h3>Assistant comptable (stage)</h3><div class="org">Cabinet E2C – Dakar, Sénégal</div></div>
+        <div class="c"><span class="ring"></span></div>
+        <div class="r"><ul><li>Saisie et contrôle des pièces comptables.</li><li>Suivi des dossiers clients dans le respect des délais.</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- A PROPOS -->
+<section id="apropos">
+  <div class="wrap about">
+    <div>
+      <span class="eyebrow">À propos</span>
+      <h2>Ce que j'apporte à une équipe</h2>
+      <p>En conformité, un dispositif n'a de valeur que s'il fonctionne vraiment. C'est la conclusion de mon mémoire : <strong>de bonnes règles sont nécessaires, mais pas suffisantes</strong>. Ce qui fait la différence, c'est la mise en œuvre au quotidien : des contrôles bien réglés, des alertes analysées avec méthode, des dossiers clients à jour.</p>
+      <p>C'est pour cela que je travaille à la fois le <strong>cadre réglementaire</strong> et les <strong>données</strong>. Quand un scénario génère 118 alertes presque toutes inutiles, je cherche pourquoi, je l'ajuste, et je vérifie le résultat avant de m'y fier.</p>
+      <p>Rigoureux, curieux et à l'aise à l'écrit, je recherche un <strong>stage de 4 à 6 mois à partir de janvier 2027</strong> en conformité, contrôle interne, risques opérationnels ou analyse du risque de crédit. Je suis <strong>mobile partout en France</strong>.</p>
+      <div class="facts"><span>🗣️ Français (courant) · Anglais (intermédiaire) · Peul, wolof</span><span>⚽ Football · Géopolitique</span></div>
+    </div>
+    <div class="pillars">
+      <h3><span class="dot"></span>Ma façon de travailler</h3>
+      <div class="pil"><b>01. COMPRENDRE LE RISQUE</b><span>Partir de la réglementation et du métier pour savoir ce qu'il faut vraiment surveiller.</span></div>
+      <div class="pil"><b>02. VÉRIFIER AVANT DE CONCLURE</b><span>Contrôler chaque résultat (croisement SQL / Excel) et réduire les faux positifs.</span></div>
+      <div class="pil"><b>03. RENDRE CLAIR</b><span>Restituer simplement : tableau de bord, synthèse écrite, recommandation concrète.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="border-bottom:none">
+  <div class="wrap">
+    <div class="contact">
+      <span class="eyebrow">Contact</span>
+      <h2>Disponible pour un stage dès janvier 2027</h2>
+      <p class="lead">Conformité, contrôle interne, risques opérationnels ou analyse du risque de crédit, pour <strong>4 à 6 mois</strong>, partout en France.</p>
+      <div class="cards3">
+        <div class="cc"><div class="ico" style="color:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div><small>E-mail</small><b>babacarb884@gmail.com</b><button onclick="navigator.clipboard&&navigator.clipboard.writeText('babacarb884@gmail.com');this.textContent='Adresse copiée ✓'">Copier l'adresse</button></div>
+        <div class="cc"><div class="ico" style="color:var(--blue)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2ZM7.1 20.5H3.5V9h3.6v11.5Z"/></svg></div><small>LinkedIn</small><b>babacar-ba-7a6b8a292</b><a href="https://www.linkedin.com/in/babacar-ba-7a6b8a292" target="_blank">Voir le profil</a></div>
+        <div class="cc"><div class="ico" style="color:var(--teal)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg></div><small>Téléphone</small><b>06 05 94 46 88</b><a href="tel:+33605944688" style="color:var(--teal)">Appeler</a></div>
+      </div>
+      <a class="btn primary" href="CV_Babacar_Ba.pdf" target="_blank" style="font-size:16px;padding:14px 28px">📄 Télécharger mon CV (PDF)</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© 2026 Babacar Ba · Les entreprises et données des projets personnels (Orvia Pay, Nova Pay) sont fictives.</footer>
+</body>
+</html>
